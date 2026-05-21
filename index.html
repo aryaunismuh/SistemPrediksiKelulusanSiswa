@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sistem Prediksi Kelulusan Siswa — ML Pendidikan</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#home">
+      <i class="bi bi-mortarboard-fill me-2"></i>EduML
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#home">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="#simulasi">Simulasi</a></li>
+        <li class="nav-item"><a class="nav-link" href="#algoritma">Algoritma</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tentang">Tentang</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== HERO / BERANDA ===================== -->
+<section id="home" class="hero-section d-flex align-items-center">
+  <div class="container text-center text-white">
+    <div class="hero-badge mb-3 animate-fade-in">MID TEST PROJECT — Kecerdasan Buatan</div>
+    <h1 class="display-4 fw-bold animate-slide-up">
+      Sistem Prediksi Kelulusan Siswa
+    </h1>
+    <p class="lead mt-3 animate-slide-up delay-1">
+      Simulasi interaktif algoritma <strong>Decision Tree</strong> untuk memprediksi kelulusan siswa<br>
+      berdasarkan nilai tugas, ujian, kehadiran, dan keaktifan.
+    </p>
+    <div class="mt-4 animate-slide-up delay-2">
+      <a href="#simulasi" class="btn btn-warning btn-lg me-2 fw-bold shadow">
+        <i class="bi bi-play-circle me-1"></i>Coba Simulasi
+      </a>
+      <a href="#algoritma" class="btn btn-outline-light btn-lg">
+        <i class="bi bi-book me-1"></i>Pelajari Algoritma
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PENJELASAN SINGKAT ===================== -->
+<section class="py-5 bg-light" id="penjelasan">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-md-4">
+        <div class="card card-hover h-100 border-0 shadow-sm p-4">
+          <div class="card-icon mb-3"><i class="bi bi-cpu fs-1 text-primary"></i></div>
+          <h5 class="fw-bold">Machine Learning</h5>
+          <p class="text-muted">Teknologi yang memungkinkan komputer belajar dari data dan membuat prediksi tanpa diprogram secara eksplisit.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card card-hover h-100 border-0 shadow-sm p-4">
+          <div class="card-icon mb-3"><i class="bi bi-diagram-3 fs-1 text-success"></i></div>
+          <h5 class="fw-bold">Decision Tree</h5>
+          <p class="text-muted">Algoritma klasifikasi berbentuk pohon keputusan. Setiap cabang merepresentasikan kondisi, setiap daun merepresentasikan hasil prediksi.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card card-hover h-100 border-0 shadow-sm p-4">
+          <div class="card-icon mb-3"><i class="bi bi-graph-up-arrow fs-1 text-warning"></i></div>
+          <h5 class="fw-bold">Prediksi Kelulusan</h5>
+          <p class="text-muted">Sistem memprediksi apakah siswa lulus, perlu remedial, atau tidak lulus berdasarkan 4 atribut akademik.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SIMULASI ===================== -->
+<section id="simulasi" class="py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <span class="section-badge">Simulasi Interaktif</span>
+      <h2 class="fw-bold mt-2">Prediksi Kelulusan Siswa</h2>
+      <p class="text-muted">Masukkan data siswa untuk melihat hasil prediksi dan langkah perhitungan Decision Tree</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Form Input -->
+      <div class="col-lg-5">
+        <div class="card border-0 shadow form-card">
+          <div class="card-header-custom">
+            <i class="bi bi-pencil-square me-2"></i>Data Input Siswa
+          </div>
+          <div class="card-body p-4">
+
+            <!-- Nilai Tugas -->
+            <div class="mb-4">
+              <label class="form-label fw-semibold">
+                <i class="bi bi-journal-check text-primary me-1"></i>Nilai Tugas
+                <span class="badge bg-primary ms-1" id="badge-tugas">75</span>
+              </label>
+              <input type="range" class="form-range range-primary" id="tugasRange" min="0" max="100" value="75"
+                     oninput="updateBadge('tugas', this.value)"/>
+              <div class="d-flex justify-content-between small text-muted"><span>0</span><span>100</span></div>
+            </div>
+
+            <!-- Nilai Ujian -->
+            <div class="mb-4">
+              <label class="form-label fw-semibold">
+                <i class="bi bi-file-earmark-text text-danger me-1"></i>Nilai Ujian
+                <span class="badge bg-danger ms-1" id="badge-ujian">70</span>
+              </label>
+              <input type="range" class="form-range range-danger" id="ujianRange" min="0" max="100" value="70"
+                     oninput="updateBadge('ujian', this.value)"/>
+              <div class="d-flex justify-content-between small text-muted"><span>0</span><span>100</span></div>
+            </div>
+
+            <!-- Kehadiran -->
+            <div class="mb-4">
+              <label class="form-label fw-semibold">
+                <i class="bi bi-calendar-check text-success me-1"></i>Kehadiran (%)
+                <span class="badge bg-success ms-1" id="badge-hadir">80</span>
+              </label>
+              <input type="range" class="form-range range-success" id="hadirRange" min="0" max="100" value="80"
+                     oninput="updateBadge('hadir', this.value)"/>
+              <div class="d-flex justify-content-between small text-muted"><span>0%</span><span>100%</span></div>
+            </div>
+
+            <!-- Keaktifan -->
+            <div class="mb-4">
+              <label class="form-label fw-semibold">
+                <i class="bi bi-hand-thumbs-up text-warning me-1"></i>Keaktifan
+                <span class="badge bg-warning text-dark ms-1" id="badge-aktif">70</span>
+              </label>
+              <input type="range" class="form-range range-warning" id="aktifRange" min="0" max="100" value="70"
+                     oninput="updateBadge('aktif', this.value)"/>
+              <div class="d-flex justify-content-between small text-muted"><span>0</span><span>100</span></div>
+            </div>
+
+            <button class="btn btn-primary btn-lg w-100 fw-bold mt-2" onclick="prosesPrediksi()">
+              <i class="bi bi-lightning-charge-fill me-2"></i>Proses Prediksi
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Output Prediksi -->
+      <div class="col-lg-7">
+        <!-- Hasil Prediksi -->
+        <div id="resultBox" class="card border-0 shadow mb-4 d-none">
+          <div class="card-body p-4 text-center">
+            <div id="resultIcon" class="result-icon mb-2"></div>
+            <h3 id="resultTitle" class="fw-bold"></h3>
+            <p id="resultDesc" class="text-muted mb-0"></p>
+          </div>
+        </div>
+
+        <!-- Skor Gabungan -->
+        <div id="scoreBox" class="card border-0 shadow mb-4 d-none">
+          <div class="card-body p-4">
+            <h6 class="fw-bold mb-3"><i class="bi bi-bar-chart-fill text-primary me-2"></i>Skor Komposit Per Atribut</h6>
+            <div id="scoreDetails"></div>
+          </div>
+        </div>
+
+        <!-- Langkah Perhitungan -->
+        <div id="stepsBox" class="card border-0 shadow d-none">
+          <div class="card-body p-4">
+            <h6 class="fw-bold mb-3"><i class="bi bi-list-ol text-success me-2"></i>Langkah Perhitungan Decision Tree</h6>
+            <div id="stepsContent"></div>
+          </div>
+        </div>
+
+        <!-- Placeholder sebelum prediksi -->
+        <div id="placeholder" class="text-center text-muted py-5">
+          <i class="bi bi-arrow-left-circle fs-1 mb-3 d-block"></i>
+          <p>Isi form di kiri lalu klik <strong>Proses Prediksi</strong> untuk melihat hasil.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ALGORITMA ===================== -->
+<section id="algoritma" class="py-5 bg-light">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <span class="section-badge">Edukasi</span>
+      <h2 class="fw-bold mt-2">Penjelasan Algoritma Decision Tree</h2>
+      <p class="text-muted">Pahami cara kerja algoritma yang digunakan dalam sistem ini</p>
+    </div>
+
+    <!-- Pengertian -->
+    <div class="row g-4 mb-4">
+      <div class="col-md-6">
+        <div class="card border-0 shadow h-100 p-4">
+          <h5 class="fw-bold text-primary"><i class="bi bi-cpu me-2"></i>Apa itu Machine Learning?</h5>
+          <p>Machine Learning (ML) adalah cabang kecerdasan buatan yang memungkinkan komputer <strong>belajar dari data</strong> dan membuat keputusan atau prediksi tanpa diprogram secara eksplisit untuk setiap kasus.</p>
+          <p>Dalam pendidikan, ML dapat digunakan untuk:</p>
+          <ul>
+            <li>Prediksi kelulusan siswa</li>
+            <li>Rekomendasi materi belajar</li>
+            <li>Deteksi dini siswa berisiko</li>
+            <li>Personalisasi pembelajaran</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card border-0 shadow h-100 p-4">
+          <h5 class="fw-bold text-success"><i class="bi bi-diagram-3 me-2"></i>Apa itu Decision Tree?</h5>
+          <p><strong>Decision Tree (Pohon Keputusan)</strong> adalah algoritma supervised learning yang bekerja seperti struktur pohon:</p>
+          <ul>
+            <li><strong>Root Node:</strong> Atribut utama yang paling berpengaruh</li>
+            <li><strong>Internal Node:</strong> Kondisi / pertanyaan percabangan</li>
+            <li><strong>Branch:</strong> Hasil dari setiap kondisi (ya/tidak)</li>
+            <li><strong>Leaf Node:</strong> Keputusan / hasil akhir prediksi</li>
+          </ul>
+          <p>Algoritma ini mudah dipahami karena representasinya yang visual dan intuitif.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pohon Keputusan Visual -->
+    <div class="card border-0 shadow mb-4 p-4">
+      <h5 class="fw-bold text-center mb-4"><i class="bi bi-diagram-3 me-2 text-warning"></i>Struktur Decision Tree Sistem Ini</h5>
+      <div class="tree-container">
+        <ul class="tree">
+          <li>
+            <div class="tree-node root">Nilai Ujian ≥ 60?</div>
+            <ul>
+              <li>
+                <div class="tree-branch yes">YA</div>
+                <div class="tree-node internal">Nilai Tugas ≥ 60?</div>
+                <ul>
+                  <li>
+                    <div class="tree-branch yes">YA</div>
+                    <div class="tree-node internal">Kehadiran ≥ 75%?</div>
+                    <ul>
+                      <li>
+                        <div class="tree-branch yes">YA</div>
+                        <div class="tree-node leaf-lulus">✅ LULUS</div>
+                      </li>
+                      <li>
+                        <div class="tree-branch no">TIDAK</div>
+                        <div class="tree-node leaf-remedial">⚠️ REMEDIAL</div>
+                      </li>
+                    </ul>
+                  </li>
+                  <li>
+                    <div class="tree-branch no">TIDAK</div>
+                    <div class="tree-node leaf-remedial">⚠️ REMEDIAL</div>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <div class="tree-branch no">TIDAK</div>
+                <div class="tree-node leaf-gagal">❌ TIDAK LULUS</div>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Rumus Skor -->
+    <div class="card border-0 shadow mb-4 p-4">
+      <h5 class="fw-bold mb-3"><i class="bi bi-calculator me-2 text-info"></i>Rumus Perhitungan Skor Komposit</h5>
+      <p>Sistem ini menggunakan <strong>weighted scoring</strong> sebagai tahap pra-proses sebelum Decision Tree:</p>
+      <div class="formula-box">
+        <code>Skor Komposit = (Tugas × 0.25) + (Ujian × 0.40) + (Kehadiran × 0.20) + (Keaktifan × 0.15)</code>
+      </div>
+      <div class="row mt-3">
+        <div class="col-md-3 col-6 text-center mb-2">
+          <div class="weight-card bg-primary text-white p-3 rounded">
+            <div class="fs-4 fw-bold">25%</div>
+            <div class="small">Nilai Tugas</div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6 text-center mb-2">
+          <div class="weight-card bg-danger text-white p-3 rounded">
+            <div class="fs-4 fw-bold">40%</div>
+            <div class="small">Nilai Ujian</div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6 text-center mb-2">
+          <div class="weight-card bg-success text-white p-3 rounded">
+            <div class="fs-4 fw-bold">20%</div>
+            <div class="small">Kehadiran</div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6 text-center mb-2">
+          <div class="weight-card bg-warning text-dark p-3 rounded">
+            <div class="fs-4 fw-bold">15%</div>
+            <div class="small">Keaktifan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contoh Perhitungan Manual -->
+    <div class="card border-0 shadow p-4">
+      <h5 class="fw-bold mb-3"><i class="bi bi-pen me-2 text-danger"></i>Contoh Perhitungan Manual</h5>
+      <p><strong>Data Siswa:</strong> Tugas = 80, Ujian = 75, Kehadiran = 85%, Keaktifan = 70</p>
+      <div class="steps-manual">
+        <div class="step-item">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <strong>Hitung Skor Komposit:</strong><br>
+            Skor = (80 × 0.25) + (75 × 0.40) + (85 × 0.20) + (70 × 0.15)<br>
+            Skor = 20 + 30 + 17 + 10.5 = <strong>77.5</strong>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <strong>Node 1 — Periksa Nilai Ujian:</strong><br>
+            Nilai Ujian = 75 ≥ 60? → <span class="badge bg-success">YA → Lanjut ke cabang kanan</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <strong>Node 2 — Periksa Nilai Tugas:</strong><br>
+            Nilai Tugas = 80 ≥ 60? → <span class="badge bg-success">YA → Lanjut ke cabang kanan</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <strong>Node 3 — Periksa Kehadiran:</strong><br>
+            Kehadiran = 85% ≥ 75%? → <span class="badge bg-success">YA → Leaf Node</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-number">5</div>
+          <div class="step-content">
+            <strong>Hasil Prediksi:</strong><br>
+            Semua kondisi terpenuhi → <span class="badge bg-success fs-6">✅ SISWA LULUS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TENTANG ===================== -->
+<section id="tentang" class="py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <span class="section-badge">Informasi Project</span>
+      <h2 class="fw-bold mt-2">Tentang Project Ini</h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-8">
+        <div class="card border-0 shadow p-4 text-center">
+          <div class="mb-3"><i class="bi bi-mortarboard fs-1 text-primary"></i></div>
+          <h5 class="fw-bold">MID TEST — Kecerdasan Buatan</h5>
+          <p class="text-muted">Project ini dibuat sebagai tugas mid test mata kuliah Kecerdasan Buatan. Tujuannya adalah mensimulasikan cara kerja algoritma Machine Learning (Decision Tree) dalam konteks pendidikan secara manual dan edukatif, tanpa menggunakan library AI kompleks.</p>
+          <hr/>
+          <div class="row text-start">
+            <div class="col-md-6">
+              <ul class="list-unstyled">
+                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Simulasi Decision Tree manual</li>
+                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Langkah perhitungan step-by-step</li>
+                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Visualisasi pohon keputusan</li>
+              </ul>
+            </div>
+            <div class="col-md-6">
+              <ul class="list-unstyled">
+                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Tanpa backend / library ML</li>
+                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Responsif (mobile-friendly)</li>
+                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Desain modern & akademik</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer py-4">
+  <div class="container text-center text-white">
+    <p class="mb-1"><i class="bi bi-mortarboard-fill me-2"></i><strong>EduML</strong> — Sistem Prediksi Kelulusan Siswa</p>
+    <p class="small opacity-75">MID TEST Kecerdasan Buatan &nbsp;|&nbsp; Decision Tree &nbsp;|&nbsp; HTML · CSS · JavaScript</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
